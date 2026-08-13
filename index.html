@@ -116,34 +116,6 @@
     color:#777;
     margin-bottom:22px;
   }
-  button.redeem{
-    background:var(--orange);
-    color:#1c1c1c;
-    border:none;
-    padding:13px 30px;
-    border-radius:8px;
-    font-size:1rem;
-    font-weight:700;
-    font-family:inherit;
-    cursor:pointer;
-    transition:background 0.15s, transform 0.15s;
-  }
-  button.redeem:hover{background:var(--orange-dark); transform:translateY(-1px);}
-  .link-plain{
-    display:block;
-    margin-top:16px;
-    color:#333;
-    font-size:0.9rem;
-    text-decoration:underline;
-    cursor:pointer;
-  }
-  #reveal{
-    margin-top:14px;
-    min-height:1.3em;
-    font-weight:700;
-    color:var(--orange-dark);
-  }
-
   .details{
     margin-top:34px;
     padding-top:24px;
@@ -226,10 +198,6 @@
   <div class="amount"><b>600</b> ש"ח למימוש במגוון מתנות וחוויות</div>
   <div class="tagline">BUYME ALL – כל הקטגוריות ב-BUYME במתנה אחת!</div>
 
-  <button class="redeem" onclick="revealCode()">אני בבית העסק ורוצה לממש</button>
-  <span class="link-plain" onclick="revealCode()">לבדיקת יתרה ומימושים אחרונים &lt;</span>
-  <div id="reveal"></div>
-
   <div class="details">
     <div class="label">לשימוש בית העסק</div>
     <div class="label" style="margin-bottom:2px;">קוד שובר:</div>
@@ -249,20 +217,6 @@
     <span class="wallet-buyme">🐐 הוספה אל המתנות שלי</span>
   </div>
 </main>
-
-<script>
-  const codes = [
-    "😏 נחמד שניסית",
-    "אהבה > כסף",
-    "תמשיכי לחפש...",
-    "בחלומות שלך 😘"
-  ];
-  let i = 0;
-  function revealCode(){
-    document.getElementById('reveal').textContent = codes[i % codes.length];
-    i++;
-  }
-</script>
 
 </body>
 </html>

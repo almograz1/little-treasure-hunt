@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מתנה 🎁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-1:#1f5866;
+    --teal-2:#2f7d8c;
+    --gold:#e9c46a;
+    --orange:#f2a93b;
+    --orange-dark:#d98f1e;
+    --ink:#1c1c1c;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Rubik', 'Segoe UI', system-ui, sans-serif;
+    background:#ffffff;
+    color:var(--ink);
+  }
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg, var(--teal-2) 0%, var(--teal-1) 100%);
+    padding:36px 16px 44px;
+    overflow:hidden;
+  }
+  .hero .confetti{
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(20deg, rgba(255,255,255,0.10) 0 6px, transparent 6px 40px),
+      repeating-linear-gradient(-25deg, rgba(255,255,255,0.08) 0 5px, transparent 5px 46px);
+    pointer-events:none;
+  }
+  .card-visual{
+    position:relative;
+    max-width:520px;
+    margin:0 auto;
+    background:#fff;
+    border-radius:18px;
+    display:flex;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+    min-height:200px;
+  }
+  .panel-dark{
+    flex:1.15;
+    background:radial-gradient(circle at 30% 20%, #2b2b2b 0%, #0c0c0c 70%);
+    color:var(--gold);
+    padding:22px 20px;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .panel-dark .logo{
+    font-weight:900;
+    font-size:1.7rem;
+    line-height:1.15;
+    background:linear-gradient(135deg, #fff3c4, var(--gold) 45%, #9a7418);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    letter-spacing:0.5px;
+  }
+  .panel-dark .star{
+    position:absolute;
+    color:var(--gold);
+    opacity:0.85;
+    filter:drop-shadow(0 0 4px rgba(233,196,106,0.6));
+  }
+  .s1{top:14px; left:18px; font-size:1.1rem;}
+  .s2{bottom:18px; left:38px; font-size:1.6rem;}
+  .s3{top:40%; left:10px; font-size:0.8rem;}
+  .panel-light{
+    flex:1;
+    padding:22px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    text-align:center;
+    border-right:1px solid #eee;
+  }
+  .panel-light .greeting{
+    font-weight:700;
+    font-size:1.15rem;
+    color:var(--teal-1);
+  }
+  .panel-light .gift-emoji{font-size:2.4rem;}
+
+  main{
+    max-width:520px;
+    margin:0 auto;
+    padding:28px 20px 40px;
+    text-align:center;
+  }
+  .amount{
+    font-size:1.05rem;
+    font-weight:500;
+    color:#333;
+    margin-bottom:2px;
+  }
+  .amount b{
+    font-size:1.6rem;
+    font-weight:900;
+    color:var(--ink);
+  }
+  .tagline{
+    font-size:0.85rem;
+    color:#777;
+    margin-bottom:22px;
+  }
+  button.redeem{
+    background:var(--orange);
+    color:#1c1c1c;
+    border:none;
+    padding:13px 30px;
+    border-radius:8px;
+    font-size:1rem;
+    font-weight:700;
+    font-family:inherit;
+    cursor:pointer;
+    transition:background 0.15s, transform 0.15s;
+  }
+  button.redeem:hover{background:var(--orange-dark); transform:translateY(-1px);}
+  .link-plain{
+    display:block;
+    margin-top:16px;
+    color:#333;
+    font-size:0.9rem;
+    text-decoration:underline;
+    cursor:pointer;
+  }
+  #reveal{
+    margin-top:14px;
+    min-height:1.3em;
+    font-weight:700;
+    color:var(--orange-dark);
+  }
+
+  .details{
+    margin-top:34px;
+    padding-top:24px;
+    border-top:1px solid #eee;
+  }
+  .details .label{
+    font-size:0.85rem;
+    color:#888;
+    margin-bottom:6px;
+  }
+  .code{
+    font-size:1.3rem;
+    font-weight:700;
+    letter-spacing:2px;
+    color:#222;
+    filter:blur(4px);
+    user-select:none;
+    margin-bottom:16px;
+  }
+  .barcode-wrap{
+    display:flex;
+    justify-content:center;
+    margin-bottom:18px;
+    opacity:0.9;
+  }
+  .validity{
+    font-size:0.95rem;
+    font-weight:700;
+    color:#333;
+    margin-bottom:22px;
+  }
+  .businesses{
+    color:var(--orange-dark);
+    font-size:0.9rem;
+    text-decoration:none;
+    font-weight:600;
+  }
+
+  .wallets{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:30px;
+    flex-wrap:wrap;
+  }
+  .wallets span{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:10px 18px;
+    border-radius:24px;
+    font-size:0.85rem;
+    font-weight:600;
+    cursor:default;
+    user-select:none;
+  }
+  .wallet-google{background:#111; color:#fff;}
+  .wallet-buyme{background:var(--orange); color:#1c1c1c;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="confetti"></div>
+  <div class="card-visual">
+    <div class="panel-dark">
+      <span class="star s1">★</span>
+      <span class="star s2">★</span>
+      <span class="star s3">✦</span>
+      <div class="logo">BUYME<br>ALL</div>
+    </div>
+    <div class="panel-light">
+      <div class="greeting">מזל טוב!</div>
+      <div class="gift-emoji">🎁</div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="amount"><b>600</b> ש"ח למימוש במגוון מתנות וחוויות</div>
+  <div class="tagline">BUYME ALL – כל הקטגוריות ב-BUYME במתנה אחת!</div>
+
+  <button class="redeem" onclick="revealCode()">אני בבית העסק ורוצה לממש</button>
+  <span class="link-plain" onclick="revealCode()">לבדיקת יתרה ומימושים אחרונים &lt;</span>
+  <div id="reveal"></div>
+
+  <div class="details">
+    <div class="label">לשימוש בית העסק</div>
+    <div class="label" style="margin-bottom:2px;">קוד שובר:</div>
+    <div class="code">A8X2 P93K</div>
+
+    <div class="barcode-wrap">
+      <img src="qr.png" width="90" height="90" alt="">
+    </div>
+
+    <div class="validity">בתוקף עד 13.08.2031</div>
+
+    <a class="businesses" href="#" onclick="return false;">בתי עסק מכובדים &lt;</a>
+  </div>
+
+  <div class="wallets">
+    <span class="wallet-google">🅖 הוספה אל Google Wallet</span>
+    <span class="wallet-buyme">🐐 הוספה אל המתנות שלי</span>
+  </div>
+</main>
+
+<script>
+  const codes = [
+    "😏 נחמד שניסית",
+    "אהבה > כסף",
+    "תמשיכי לחפש...",
+    "בחלומות שלך 😘"
+  ];
+  let i = 0;
+  function revealCode(){
+    document.getElementById('reveal').textContent = codes[i % codes.length];
+    i++;
+  }
+</script>
+
+</body>
+</html>
